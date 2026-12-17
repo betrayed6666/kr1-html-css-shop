@@ -3,7 +3,14 @@ const form = document.querySelector('#order-form');
 const product = document.querySelector('#order-product');
 const nameField = document.querySelector('#order-name');
 const successMessage = document.querySelector('#success-message');
-const closeButton = dialog.querySelector('.order-dialog__close');
+const closeButton = dialog?.querySelector('.order-dialog__close');
+
+if (!dialog) {
+  const productNumber = new URLSearchParams(location.search).get('product');
+  if (/^[1-3]$/.test(productNumber ?? '')) {
+    product.selectedIndex = Number(productNumber);
+  }
+}
 
 function validateName() {
   const value = nameField.value;
@@ -27,7 +34,7 @@ for (const button of document.querySelectorAll('[data-product]')) {
   });
 }
 
-closeButton.addEventListener('click', () => dialog.close());
+closeButton?.addEventListener('click', () => dialog.close());
 
 form.addEventListener('invalid', (event) => {
   event.target.setAttribute('aria-invalid', 'true');
@@ -48,5 +55,5 @@ form.addEventListener('submit', (event) => {
   form.reset();
   form.hidden = true;
   successMessage.hidden = false;
-  closeButton.focus();
+  (closeButton ?? successMessage).focus();
 });

@@ -220,7 +220,8 @@ button.button:not(:disabled) {
   outline: 2px solid var(--color-error);
 }
 
-.order-dialog__success {
+.order-dialog__success,
+.order-form__success {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
   color: var(--color-success);
@@ -249,4 +250,29 @@ button.button:not(:disabled) {
 :is(.section, .product-card, footer):target {
   outline: 2px solid var(--color-primary);
   outline-offset: -2px;
+}
+
+.order-page {
+  max-width: 32rem;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+
+.product-table caption {
+  margin-bottom: var(--space-sm);
+  text-align: left;
+}
+
+.product-table :is(th, td) {
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm);
+  text-align: left;
+}
+
+.product-table :is(thead, tr:target) {
+  background: var(--color-accent-bg);
 }
