@@ -103,3 +103,48 @@ footer {
   border-left: 4px solid #0057b8;
   background-color: #f7f7f7;
 }
+.button:is(button) {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+#order-dialog {
+  box-sizing: border-box;
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  border: 0;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+#order-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#order-form:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#order-form :is(input:not([type="checkbox"]), select, textarea) {
+  min-width: 0;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #777;
+  border-radius: 4px;
+}
+
+#order-form [aria-invalid="true"] {
+  outline: 2px solid #b42318;
+}
+
+.order-consent {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.order-close {
+  margin-top: 0.75rem;
+}
