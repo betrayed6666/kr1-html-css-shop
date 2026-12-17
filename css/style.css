@@ -1,3 +1,29 @@
+/* Design tokens */
+:root {
+  --color-text: #222222;
+  --color-surface: #ffffff;
+  --color-muted: #f2f2f2;
+  --color-accent-bg: #eef5ff;
+  --color-primary: #0057b8;
+  --color-primary-hover: #003f86;
+  --color-border: #dddddd;
+  --color-input-border: #777777;
+  --color-error: #b42318;
+  --color-success: #166534;
+  --color-success-bg: #f0fdf4;
+  --color-disabled: #545454;
+  --color-backdrop: rgb(0 0 0 / 55%);
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 32px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --container-width: 1100px;
+}
+
+/* Base and layout */
 * {
   box-sizing: border-box;
 }
@@ -6,77 +32,76 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   line-height: 1.5;
-  color: #222222;
-  background-color: #ffffff;
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 header,
 main,
 footer {
-  padding: 20px;
+  padding: var(--space-lg);
 }
 
-header {
-  background-color: #f2f2f2;
-}
-
+header,
 footer {
-  background-color: #f2f2f2;
+  background-color: var(--color-muted);
 }
 
 .site-header {
-  max-width: 1100px;
+  max-width: var(--container-width);
   margin: 0 auto;
 }
 
 .site-logo {
   font-weight: bold;
   text-decoration: none;
-  color: #222222;
+  color: var(--color-text);
 }
 
 .site-nav__list {
   padding: 0;
-  margin: 16px 0 0;
+  margin: var(--space-md) 0 0;
   list-style: none;
 }
 
 .site-nav__list li {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-sm);
 }
 
 .site-nav__list a {
-  color: #0057b8;
+  color: var(--color-primary);
   text-decoration: none;
 }
 
-.site-nav__list a:hover {
+.site-nav__list a:hover,
+.site-nav__list a:focus-visible {
   text-decoration: underline;
 }
 
 .hero {
-  max-width: 1100px;
-  margin: 0 auto 32px;
-  padding: 32px 20px;
-  background-color: #eef5ff;
-  border-radius: 12px;
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-accent-bg);
+  border-radius: var(--radius-lg);
 }
 
 .section {
-  max-width: 1100px;
-  margin: 0 auto 32px;
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
 }
 
 .section h2 {
   margin-top: 0;
 }
 
+/* Components */
 .product-card {
-  margin-bottom: 16px;
-  padding: 16px;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  background-color: #ffffff;
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
 }
 
 .product-card h3 {
@@ -85,66 +110,89 @@ footer {
 
 .button {
   display: inline-block;
-  padding: 10px 16px;
-  color: #ffffff;
-  background-color: #0057b8;
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-surface);
+  background-color: var(--color-primary);
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
 }
 
-.button:hover {
-  background-color: #003f86;
+.button:not(:disabled):hover {
+  background-color: var(--color-primary-hover);
+}
+
+.button:disabled {
+  background-color: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 .aside-info {
-  max-width: 1100px;
-  margin: 0 auto 32px;
-  padding: 16px;
-  border-left: 4px solid #0057b8;
-  background-color: #f7f7f7;
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-xl);
+  padding: var(--space-md);
+  border-left: 4px solid var(--color-primary);
+  background-color: var(--color-muted);
 }
-.button:is(button) {
+button.button {
   border: 0;
-  cursor: pointer;
   font: inherit;
 }
 
+button.button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Order dialog and form */
 #order-dialog {
   box-sizing: border-box;
   width: min(28rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
   border: 0;
-  border-radius: 8px;
-  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  color: var(--color-text);
+  background-color: var(--color-surface);
 }
 
 #order-dialog::backdrop {
-  background: rgb(0 0 0 / 55%);
+  background: var(--color-backdrop);
 }
 
 #order-form:not([hidden]) {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }
 
 #order-form :is(input:not([type="checkbox"]), select, textarea) {
   min-width: 0;
-  padding: 0.5rem;
+  padding: var(--space-sm);
   font: inherit;
-  border: 1px solid #777;
-  border-radius: 4px;
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-sm);
 }
 
 #order-form [aria-invalid="true"] {
-  outline: 2px solid #b42318;
+  outline: 2px solid var(--color-error);
+}
+
+#success-message {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
 }
 
 .order-consent {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: var(--space-sm);
 }
 
 .order-close {
-  margin-top: 0.75rem;
+  margin-top: var(--space-md);
 }
