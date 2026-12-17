@@ -26,8 +26,17 @@
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="index.html">Главная</a> / <span aria-current="page">Каталог</span>
     </nav>
-    <section class="section">
+    <div class="section catalog-layout">
+      <aside class="catalog-filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Фильтры</h2>
+        <ul>
+          <li>Категория: все товары</li>
+          <li>Цена: 1000–2000 руб.</li>
+        </ul>
+      </aside>
+      <section class="catalog-products">
       <h1>Каталог товаров</h1>
+      <div class="products-grid">
       <article class="product-card">
         <h2>Товар 1</h2>
         <p>Цена: 1000 руб.</p>
@@ -43,7 +52,9 @@
         <p>Цена: 2000 руб.</p>
         <a href="index.html#product-3">Товар 3 на главной</a>
       </article>
-    </section>
+      </div>
+      </section>
+    </div>
   </main>
   <footer>
     <p><a href="contacts.html">Контактная информация</a></p>
