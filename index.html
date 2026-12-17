@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Учебный интернет-магазин</title>
+  <meta name="description" content="Популярные товары ShopProject и форма заявки.">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -14,10 +15,11 @@
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="#popular">Популярные товары</a></li>
-          <li><a href="#advantages">Преимущества</a></li>
-          <li><a href="#contacts">Контакты</a></li>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="index.html#advantages">Преимущества</a></li>
+          <li><a href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
@@ -32,6 +34,7 @@
         интернет-магазина или каталога услуг.
       </p>
       <a class="button" href="#popular">Перейти к товарам</a>
+      <a href="#contacts">Контакты проекта</a>
     </section>
 
     <section class="section" id="advantages">
@@ -48,21 +51,21 @@
     <section class="section" id="popular">
       <h2>Популярные товары</h2>
 
-      <article class="product-card">
+      <article class="product-card" id="product-1">
         <h3>Товар 1</h3>
         <p>Краткое описание учебного товара.</p>
         <p>Цена: 1000 руб.</p>
         <button class="button" type="button" data-product="Товар 1">Оставить заявку</button>
       </article>
 
-      <article class="product-card">
+      <article class="product-card" id="product-2">
         <h3>Товар 2</h3>
         <p>Краткое описание учебного товара.</p>
         <p>Цена: 1500 руб.</p>
         <button class="button" type="button" data-product="Товар 2">Оставить заявку</button>
       </article>
 
-      <article class="product-card">
+      <article class="product-card" id="product-3">
         <h3>Товар 3</h3>
         <p>Краткое описание учебного товара.</p>
         <p>Цена: 2000 руб.</p>
@@ -74,13 +77,13 @@
       <h2>Информация для студентов</h2>
       <p>
         На следующих практических занятиях этот проект будет расширяться:
-        появятся формы, модальное окно, дополнительные страницы, Flex/Grid,
-        БЭМ-структура и адаптивная версия сайта.
+        появятся Flex/Grid, БЭМ-структура и адаптивная версия сайта.
       </p>
     </aside>
   </main>
 
   <footer id="contacts">
+    <p><a href="contacts.html">Контактная информация</a></p>
     <p>&copy; 2026 Учебный проект. Все права защищены.</p>
     <p>Дисциплина: Фронтенд и бэкенд разработка</p>
   </footer>

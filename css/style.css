@@ -196,3 +196,17 @@ button.button:not(:disabled) {
 .order-close {
   margin-top: var(--space-md);
 }
+.site-nav a[aria-current="page"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.breadcrumbs {
+  max-width: var(--container-width);
+  margin: 0 auto var(--space-md);
+}
+
+:is(.section, .product-card, footer):target {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
