@@ -57,7 +57,7 @@ footer {
   margin: 0 auto;
 }
 
-.site-logo {
+.site-header__logo {
   font-weight: bold;
   text-decoration: none;
   color: var(--color-text);
@@ -73,13 +73,13 @@ footer {
   list-style: none;
 }
 
-.site-nav__list a {
+.site-nav__link {
   color: var(--color-primary);
   text-decoration: none;
 }
 
-.site-nav__list a:hover,
-.site-nav__list a:focus-visible {
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
   text-decoration: underline;
 }
 
@@ -115,18 +115,18 @@ footer {
   gap: var(--space-md);
 }
 
-.catalog-filters {
+.catalog-layout__filters {
   grid-area: filters;
   padding: var(--space-sm);
   background-color: var(--color-muted);
   overflow-wrap: anywhere;
 }
 
-.catalog-filters ul {
+.catalog-layout__filters ul {
   padding-inline-start: var(--space-md);
 }
 
-.catalog-products {
+.catalog-layout__products {
   grid-area: products;
 }
 
@@ -140,11 +140,11 @@ footer {
   background-color: var(--color-surface);
 }
 
-.product-card > :is(a, button) {
+.product-card__action {
   margin-top: auto;
 }
 
-.product-card h3 {
+.product-card__title:where(h3) {
   margin-top: 0;
 }
 
@@ -188,7 +188,7 @@ button.button:not(:disabled) {
 }
 
 /* Order dialog and form */
-#order-dialog {
+.order-dialog {
   box-sizing: border-box;
   width: min(28rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
@@ -199,16 +199,16 @@ button.button:not(:disabled) {
   background-color: var(--color-surface);
 }
 
-#order-dialog::backdrop {
+.order-dialog::backdrop {
   background: var(--color-backdrop);
 }
 
-#order-form:not([hidden]) {
+.order-form:not([hidden]) {
   display: grid;
   gap: var(--space-sm);
 }
 
-#order-form :is(input:not([type="checkbox"]), select, textarea) {
+.order-form__control {
   min-width: 0;
   padding: var(--space-sm);
   font: inherit;
@@ -216,27 +216,27 @@ button.button:not(:disabled) {
   border-radius: var(--radius-sm);
 }
 
-#order-form [aria-invalid="true"] {
+.order-form [aria-invalid="true"] {
   outline: 2px solid var(--color-error);
 }
 
-#success-message {
+.order-dialog__success {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
   color: var(--color-success);
   background-color: var(--color-success-bg);
 }
 
-.order-consent {
+.order-form__consent {
   display: flex;
   align-items: baseline;
   gap: var(--space-sm);
 }
 
-.order-close {
+.order-dialog__close {
   margin-top: var(--space-md);
 }
-.site-nav a[aria-current="page"] {
+.site-nav__link--current {
   font-weight: bold;
   text-decoration: underline;
 }
