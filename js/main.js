@@ -3,7 +3,7 @@ const form = document.querySelector('#order-form');
 const product = document.querySelector('#order-product');
 const nameField = document.querySelector('#order-name');
 const successMessage = document.querySelector('#success-message');
-const closeButton = dialog.querySelector('.order-close');
+const closeButton = dialog.querySelector('.order-dialog__close');
 
 function validateName() {
   const value = nameField.value;
